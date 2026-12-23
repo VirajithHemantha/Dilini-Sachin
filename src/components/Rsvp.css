@@ -192,8 +192,12 @@
   border: 1px solid var(--foil); border-radius: 50%;
   background: #ffffffb0; color: var(--wine);
 }
-.lamp-credit { font-size: .85rem; color: #4d6646 }
-.lamp-credit a { color: #2c5133; text-decoration: underline; text-underline-offset: 4px }
+.lamp-credit { max-width: 17rem; margin: .5rem auto 0; font-size: .95rem; line-height: 1.45; letter-spacing: .03em; color: #45603f; text-wrap: balance }
+.lamp-credit a { color: #7d5510; font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
+.lamp-credit a:hover { color: #2c5133 }
+@media (min-width: 700px) { .lamp-credit { max-width: none } }
+/* keeps the line clear of the floating music button on phones */
+@media (max-width: 699px) { .wedding-details .lamp-footer { padding-bottom: 6.5rem } }
 
 @keyframes lamp-twinkle { 50% { opacity: .2 } }
 @media (prefers-reduced-motion: reduce) {

@@ -206,7 +206,7 @@ export function WeddingDetails() {
         <small>04 · 03 · 2027 · River’s Edge Hotel, Ambalangoda</small>
         <img className="lamp-hotel" src="/unnamed.webp" alt="River’s Edge Hotel at dusk" loading="lazy" width="1360" height="907" />
         <button aria-label="Back to the invitation" onClick={() => window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})}><ArrowUp size={18} /></button>
-        <p className="lamp-credit"><em>Royal Kandyan</em> · crafted with love by <a href="https://wa.me/94707819074" target="_blank" rel="noreferrer">invitemint</a></p>
+        <p className="lamp-credit">Want a beautiful wedding website like this? Create yours with <a href="https://wa.me/94707819074" target="_blank" rel="noreferrer">invitemint</a></p>
       </footer>
     </div>
   );
