@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import './HeroContent.css';
+import { useLanguage } from '../language';
 import { ChevronDown } from 'lucide-react';
 import { useParams, useSearchParams } from 'react-router-dom';
 
@@ -14,6 +15,7 @@ const Sparkle: React.FC<{ style: React.CSSProperties; delay: number }> = ({ styl
 );
 
 export const HeroContent: React.FC = () => {
+  const { t } = useLanguage();
   const { guestName } = useParams();
   const [searchParams] = useSearchParams();
   const prefix = searchParams.get('prefix');
@@ -39,18 +41,18 @@ export const HeroContent: React.FC = () => {
             <g strokeWidth="4.5"><circle cx="164" cy="50" r="29" /><circle cx="198" cy="50" r="29" /></g>
             <path d="M164 20l-13-12 6-6h14l6 6z M151 8h26M159 8l5 12 5-12" strokeWidth="2" strokeLinejoin="round" />
           </svg>
-          Wedding Invitation
+          {t('Wedding Invitation', 'විවාහ ආරාධනය')}
           <svg className="rule" viewBox="0 0 280 16" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="M0 8h124M156 8h124" /><path d="M140 1l7 7-7 7-7-7z" strokeWidth="2" />
             <path d="M118 8l5-2 5 2-5 2zM152 8l5-2 5 2-5 2z" fill="currentColor" />
           </svg>
         </div>
         <p className="invitation-message">
-          {guest && <strong>Dear {guest},</strong>}
-          You are warmly invited to celebrate<br />the wedding of
+          {guest && <strong>{t('Dear', 'ආදරණීය')} {guest},</strong>}
+          {t(<>You are warmly invited to celebrate<br />the wedding of</>, <>අපගේ විවාහ මංගල්‍යයට<br />ඔබට ආදරයෙන් ආරාධනා කරමු</>)}
         </p>
-        <h1 className="invitation-names" aria-label="Dilini & Sachin">
-          Dilini <span>&amp;</span> Sachin
+        <h1 className="invitation-names" aria-label={t('Dilini & Sachin', 'දිලිනි සහ සචින්')}>
+          {t('Dilini', 'දිලිනි')} <span>&amp;</span> {t('Sachin', 'සචින්')}
         </h1>
         <svg className="flower-rule" viewBox="0 0 400 44" fill="none" stroke="currentColor" aria-hidden="true">
           <path d="M0 22h160M240 22h160" strokeWidth="1.2" />
@@ -61,11 +63,11 @@ export const HeroContent: React.FC = () => {
           <circle cx="200" cy="22" r="2.5" fill="currentColor" />
         </svg>
         <div className="invitation-families">
-          <p><em>Daughter of</em> Chammi Thereska<br />&amp; Telsan Premanath</p>
-          <p><em>Son of</em> Chaminda Sheelajith<br />&amp; Nirosha Deepani</p>
+          <p>{t(<><em>Daughter of</em> Chammi Thereska<br />&amp; Telsan Premanath</>, <>චම්මි තෙරේස්කා සහ<br />ටෙල්සන් ප්‍රේමනාත්ගේ<em>ආදරණීය දියණිය</em></>)}</p>
+          <p>{t(<><em>Son of</em> Chaminda Sheelajith<br />&amp; Nirosha Deepani</>, <>චමින්ද ශීලජිත් සහ<br />නිරෝෂා දීපානිගේ<em>ආදරණීය පුතණුවන්</em></>)}</p>
         </div>
         <time dateTime="2027-03-04" className="invitation-date">
-          <span className="date-side">Thursday</span>
+          <span className="date-side">{t('Thursday', 'බ්‍රහස්පතින්දා')}</span>
           <span className="date-medal">
             <svg viewBox="-190 -120 380 260" fill="none" stroke="currentColor" aria-hidden="true">
               <circle r="95" strokeWidth="5" /><circle r="87" strokeWidth="1.5" />
@@ -78,7 +80,7 @@ export const HeroContent: React.FC = () => {
             </svg>
             <b>4</b><small>2027</small>
           </span>
-          <span className="date-side">March</span>
+          <span className="date-side">{t('March', 'මාර්තු')}</span>
         </time>
       </div>
       <button type="button" className="hero-scroll" aria-label="Scroll to wedding details"

@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600&display=swap');
+
+.invite-paper .lang-switch {
+  position: absolute;
+  top: 19%;
+  z-index: 2;
+  display: flex;
+  padding: 3px;
+  border: 1px solid #ccb581;
+  border-radius: 3rem;
+  background: #fffdf6d9;
+}
+.invite-paper .lang-switch button {
+  min-height: 44px;
+  min-width: 5.6rem;
+  padding: 0 1.1rem;
+  background: transparent;
+  box-shadow: none;
+  color: #304939;
+  font: 500 1.05rem 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .02em;
+  text-transform: none;
+  transform: none;
+  transition: background .25s, color .25s;
+}
+.invite-paper .lang-switch button[lang=si] { font: 600 1.05rem 'Abhaya Libre', 'Noto Serif Sinhala', serif }
+.invite-paper .lang-switch button[aria-pressed=true] { background: #324f40; color: #fffbed }
+
+/* Sinhala: the Latin script faces have no Sinhala letters */
+html[lang=si] :is(.invite-paper, .invitation-hero, .wedding-details) :not(svg *, .lang-switch *) {
+  font-family: 'Abhaya Libre', 'Noto Serif Sinhala', serif;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang=si] .invite-paper h1 { font-size: min(14vw, 7dvh); line-height: 1.25; padding-left: 0 }
+html[lang=si] .invite-paper h1 em { margin-left: 0 }
+html[lang=si] .invite-paper > button { font-size: clamp(14px, 2dvh, 19px) }
+html[lang=si] .invitation-hero .invitation-names { font-size: calc(var(--u) * 13.5); line-height: 1.25 }
+html[lang=si] .invitation-hero .invitation-heading { font-size: max(1.1rem, calc(var(--u) * 5.2)) }
+html[lang=si] .invitation-families em { margin: .15em 0 0 }
+html[lang=si] .wedding-details h2 { font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.3 }
+html[lang=si] .wedding-details small { font-size: 1.05rem }
+html[lang=si] .wedding-details :is(.dial-label, .dial-section time) { font-size: 1.05rem; padding-left: 0 }
+html[lang=si] .wedding-details .day-count span:last-child { font-size: 7.5cqw; padding-left: 0 }
+html[lang=si] .wedding-details :is(.wedding-link, .map-cover span, .rsvp-send) { font-size: 1.1rem }
+html[lang=si] .garden-chapter { font-size: 3.8cqw }
+html[lang=si] .garden-chapter span { font-size: 2.9cqw }
+html[lang=si] .wedding-details .story-letter h3 { font-size: clamp(1.7rem, 6.5vw, 2.3rem) }
+html[lang=si] .rsvp-salute { font-size: 1.4rem }
+html[lang=si] .rsvp-line input { font-size: 1.5rem }
+html[lang=si] .rsvp-line input::placeholder { font-size: 1.3rem }
+html[lang=si] .rsvp-seal b { font-size: 1.35rem }
+html[lang=si] .rsvp-sent h3 { font-size: 1.9rem }

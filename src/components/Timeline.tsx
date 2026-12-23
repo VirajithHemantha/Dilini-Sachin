@@ -3,9 +3,9 @@ import { motion } from 'motion/react';
 import { Heart, Music, PenLine } from 'lucide-react';
 
 export const events = [
-  { time: '9:00 AM', title: 'Guest Arrival', icon: Heart, desc: 'Welcoming our loved ones to River’s Edge Hotel' },
-  { time: '9:32 AM', title: 'Poruwa Ceremony', icon: Music, desc: 'The traditional exchange of vows' },
-  { time: '10:38 AM', title: 'Registration', icon: PenLine, desc: 'Signing the marriage register' },
+  { time: '9:00 AM', title: 'Guest Arrival', si: { time: 'පෙ.ව. 9.00', title: 'අමුත්තන් පිළිගැනීම', desc: 'රිවර්ස් එජ් හෝටලයට ඔබව සාදරයෙන් පිළිගනිමු' }, icon: Heart, desc: 'Welcoming our loved ones to River’s Edge Hotel' },
+  { time: '9:32 AM', title: 'Poruwa Ceremony', si: { time: 'පෙ.ව. 9.32', title: 'පෝරුවේ චාරිත්‍ර', desc: 'සම්ප්‍රදායික පෝරුවේ චාරිත්‍ර ඉටු කිරීම' }, icon: Music, desc: 'The traditional exchange of vows' },
+  { time: '10:38 AM', title: 'Registration', si: { time: 'පෙ.ව. 10.38', title: 'විවාහ ලියාපදිංචිය', desc: 'විවාහ ලේඛනයට අත්සන් තැබීම' }, icon: PenLine, desc: 'Signing the marriage register' },
 ];
 
 export const Timeline: React.FC = () => {

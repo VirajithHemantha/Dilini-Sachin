@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import './IntroDoor.css';
+import { LanguageSwitch, useLanguage } from '../language';
 import { Butterflies } from './Butterflies';
 
 const CLIP_SECONDS = 7.1;   // start the closing light here; the 8s clip finishes underneath it
@@ -13,6 +14,7 @@ interface IntroVideoProps {
 }
 
 export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete, onStart, onReveal }) => {
+  const { t } = useLanguage();
   const [showVideo, setShowVideo] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -103,8 +105,9 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete, onStart, onR
               <motion.div className="invite-cover" exit={{ opacity: 0, scale: 1.05 }}
                 transition={{ duration: 0.8, ease: 'easeInOut' }}>
                 <div className="invite-paper">
-                  <h1>Dilini <em>&amp;</em> Sachin</h1>
-                  <button type="button" onClick={handleEnter}>View Invitation</button>
+                  <LanguageSwitch />
+                  <h1>{t('Dilini', 'දිලිනි')} <em>&amp;</em> {t('Sachin', 'සචින්')}</h1>
+                  <button type="button" onClick={handleEnter}>{t('View Invitation', 'ආරාධනය බලන්න')}</button>
                   <Butterflies />
                 </div>
               </motion.div>

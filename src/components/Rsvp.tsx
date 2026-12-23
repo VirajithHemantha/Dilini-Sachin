@@ -2,15 +2,17 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { submitToGoogleSheet } from '../googleSheets';
 import './Rsvp.css';
+import { useLanguage } from '../language';
 
 type Choice = 'accept' | 'decline';
 
-const seals: { value: Choice; word: string; line: string }[] = [
-  { value: 'accept', word: 'Joyfully', line: 'accepts' },
-  { value: 'decline', word: 'Regretfully', line: 'declines' },
+const seals: { value: Choice; word: string; line: string; si: [string, string] }[] = [
+  { value: 'accept', word: 'Joyfully', line: 'accepts', si: ['සතුටින්', 'සහභාගි වෙමි'] },
+  { value: 'decline', word: 'Regretfully', line: 'declines', si: ['කනගාටුයි', 'සහභාගි විය නොහැක'] },
 ];
 
 export const Rsvp: React.FC = () => {
+  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [status, setStatus] = useState<Choice | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,8 +21,8 @@ export const Rsvp: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return setError('Please write your name on the card.');
-    if (!status) return setError('Please press a seal to give your answer.');
+    if (!name.trim()) return setError(t('Please write your name on the card.', 'කරුණාකර ඔබේ නම ලියන්න.'));
+    if (!status) return setError(t('Please press a seal to give your answer.', 'කරුණාකර ඔබේ පිළිතුර තෝරන්න.'));
     setIsSubmitting(true);
     setError(null);
     try {
@@ -28,7 +30,7 @@ export const Rsvp: React.FC = () => {
       setIsSubmitted(true);
     } catch (err) {
       console.error(err);
-      setError('The card could not be sent. Please try again.');
+      setError(t('The card could not be sent. Please try again.', 'පිළිතුර යැවීමට නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -36,8 +38,8 @@ export const Rsvp: React.FC = () => {
 
   return (
     <section className="rsvp-post" id="rsvp" aria-labelledby="rsvp-title">
-      <small>Kindly reply</small>
-      <h2 id="rsvp-title">Répondez s'il vous plaît</h2>
+      <small>{t('Kindly reply', 'කරුණාකර පිළිතුරු දෙන්න')}</small>
+      <h2 id="rsvp-title">{t("Répondez s'il vous plaît", 'ඔබේ පැමිණීම දන්වන්න')}</h2>
 
       <div className="rsvp-stage">
         <AnimatePresence mode="wait" initial={false}>
@@ -75,21 +77,21 @@ export const Rsvp: React.FC = () => {
                 <text x="45" y="55" textAnchor="middle" fontFamily="Marcellus SC, serif" fontSize="8" fill="currentColor">2027</text>
               </svg>
 
-              <p className="rsvp-salute">Dear Dilini &amp; Sachin,</p>
+              <p className="rsvp-salute">{t('Dear Dilini & Sachin,', 'ආදරණීය දිලිනි සහ සචින්,')}</p>
 
               <label className="rsvp-line">
-                <span className="sr-only">Your name</span>
+                <span className="sr-only">{t('Your name', 'ඔබේ නම')}</span>
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="your name"
+                  placeholder={t('your name', 'ඔබේ නම')}
                   autoComplete="name"
                   disabled={isSubmitting}
                 />
               </label>
 
               <fieldset className="rsvp-seals" disabled={isSubmitting}>
-                <legend>…would like you to know they</legend>
+                <legend>{t('…would like you to know they', 'ඔබේ විවාහ මංගල්‍යයට මම…')}</legend>
                 {seals.map((s) => (
                   <button
                     key={s.value}
@@ -99,17 +101,17 @@ export const Rsvp: React.FC = () => {
                     onClick={() => { setStatus(s.value); setError(null); }}
                   >
                     <i aria-hidden="true">{s.value === 'accept' ? '♥' : '✿'}</i>
-                    <b>{s.word}</b> {s.line}
+                    <b>{t(s.word, s.si[0])}</b> {t(s.line, s.si[1])}
                   </button>
                 ))}
               </fieldset>
 
-              <p className="rsvp-sign">…your kind invitation.</p>
+              <p className="rsvp-sign">{t('…your kind invitation.', 'ආරාධනයට ස්තූතියි.')}</p>
 
               {error && <p className="rsvp-error" role="alert">{error}</p>}
 
               <button type="submit" className="rsvp-send" disabled={isSubmitting}>
-                {isSubmitting ? 'Sealing your card…' : 'Seal & send'}
+                {isSubmitting ? t('Sealing your card…', 'යවමින් පවතී…') : t('Seal & send', 'පිළිතුර යවන්න')}
               </button>
             </motion.form>
           ) : (
@@ -132,11 +134,11 @@ export const Rsvp: React.FC = () => {
                   D&amp;S
                 </motion.span>
               </div>
-              <h3>{status === 'accept' ? 'See you at the Poruwa!' : 'You will be missed'}</h3>
+              <h3>{status === 'accept' ? t('See you at the Poruwa!', 'පෝරුව අසලදී හමුවෙමු!') : t('You will be missed', 'ඔබේ අඩුව අපට දැනේවි')}</h3>
               <p>
                 {status === 'accept'
-                  ? `Thank you, ${name.trim()}. Your card is on its way to us. We can't wait to celebrate with you.`
-                  : `Thank you, ${name.trim()}. We'll keep you close in our hearts on our special day.`}
+                  ? t(`Thank you, ${name.trim()}. Your card is on its way to us. We can't wait to celebrate with you.`, `ස්තූතියි, ${name.trim()}. ඔබ සමඟ මේ සතුට බෙදාගැනීමට අපි නොඉවසිල්ලෙන් බලා සිටිමු.`)
+                  : t(`Thank you, ${name.trim()}. We'll keep you close in our hearts on our special day.`, `ස්තූතියි, ${name.trim()}. අපගේ සුවිශේෂී දිනයේදී ඔබ අපගේ හදවත් තුළ සිටීවි.`)}
               </p>
             </motion.div>
           )}
