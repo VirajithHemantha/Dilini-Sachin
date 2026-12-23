@@ -1,0 +1,108 @@
+.invitation-hero {
+  --ink: #1f3a1d;
+  --gold: #ab7a1f;
+  --serif: 'Crimson Text', 'Cormorant Garamond', Georgia, serif;
+  --u: min(1vw, .53dvh); /* the artwork is drawn on a 100-unit wide portrait card */
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  background: #f6eedb url('/couple/hero-green.webp') center / 100% 100% no-repeat;
+}
+.invitation-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: calc(var(--u) * 6) 0 calc(var(--u) * 24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  text-align: center;
+  font: 400 max(.95rem, calc(var(--u) * 4.7))/1.22 var(--serif);
+  color: var(--ink);
+}
+.invitation-hero svg { color: var(--gold) }
+.invitation-heading {
+  font-size: max(.85rem, calc(var(--u) * 3.9));
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+.invitation-heading svg { display: block; margin-inline: auto }
+.invitation-heading .rings { width: calc(var(--u) * 40); margin-bottom: .55em }
+.invitation-heading .rule { width: calc(var(--u) * 31); margin-top: .5em }
+.invitation-message { font-style: italic; padding-inline: 1rem }
+.invitation-message strong {
+  display: block;
+  margin-bottom: .3em;
+  font-weight: 600;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.invitation-names {
+  font: 400 calc(var(--u) * 16.5)/1.1 'Great Vibes', cursive;
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.invitation-names span { color: var(--gold) }
+.flower-rule { width: calc(var(--u) * 45); margin-top: calc(var(--u) * -2) }
+.invitation-families {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: calc(var(--u) * 94);
+  font-size: max(.9rem, calc(var(--u) * 4.3));
+}
+.invitation-families p { padding-block: .1em }
+.invitation-families p + p { border-left: 1px solid var(--gold) }
+.invitation-families em { display: block; color: #855a10; margin-bottom: .15em }
+.invitation-date {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: calc(var(--u) * 88);
+  margin-top: calc(var(--u) * 2);
+  font-size: max(.8rem, calc(var(--u) * 3.7));
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.date-side {
+  padding-block: .55em;
+  border-block: 1px solid;
+  border-image: linear-gradient(90deg, transparent, var(--gold)) 1;
+}
+.date-side:last-child { border-image-source: linear-gradient(270deg, transparent, var(--gold)) }
+.date-medal {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: calc(var(--u) * 21);
+  aspect-ratio: 1;
+}
+.date-medal svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 42);
+  max-width: none;
+  translate: -50% -46.15%; /* centres the ring, not the ornament below it */
+}
+.date-medal b { font: 400 calc(var(--u) * 10)/.9 var(--serif); font-variant-numeric: lining-nums; letter-spacing: 0 }
+.date-medal small { font-size: .92em; letter-spacing: .1em; margin-right: -.1em }
+.hero-scroll {
+  position: absolute;
+  bottom: 2dvh;
+  left: 50%;
+  translate: -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: #fffaecd9;
+  cursor: pointer;
+}
+@media (min-aspect-ratio: 1/1) {
+  .invitation-hero { background-image: url('/couple/hero-green-wide.webp'); background-size: cover }
+}

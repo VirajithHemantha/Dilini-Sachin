@@ -1,0 +1,202 @@
+﻿.rsvp-post { padding: 4rem 5% 6rem; color: var(--wine) }
+.rsvp-stage { position: relative; max-width: 560px; margin: 2.5rem auto 0; min-height: 420px }
+
+.rsvp-card {
+  position: relative;
+  text-align: left;
+  padding: 3rem clamp(1.4rem, 6vw, 3rem) 2.4rem;
+  color: #33452e;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2.4rem, #a9c39d22 2.4rem calc(2.4rem + 1px)),
+    radial-gradient(ellipse at 20% 0%, #ffffff, #f3f9ee 70%);
+  border: 1px solid #c5d9b9;
+  box-shadow: 0 2px 0 #fff inset, 0 22px 40px #2f4f2b30, 0 3px 8px #2f4f2b1c;
+  outline: 1px dashed #a9c39d88;
+  outline-offset: -10px;
+}
+
+.rsvp-stamp {
+  position: absolute;
+  top: .9rem; right: 1rem;
+  width: 96px;
+  rotate: 4deg;
+  filter: drop-shadow(0 4px 6px #4a2a1840);
+  /* perforated edges */
+  mask: linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat,
+    radial-gradient(circle, #000 62%, transparent 66%) 0 0 / 10px 10px round;
+  transition: rotate .5s cubic-bezier(.3,1.5,.5,1);
+}
+.rsvp-card:hover .rsvp-stamp { rotate: 1deg }
+.rsvp-postmark {
+  position: absolute;
+  top: 2.4rem; right: 4.8rem;
+  width: 150px;
+  color: #2c5133;
+  opacity: .55;
+  rotate: -12deg;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rsvp-salute { font: 1.9rem/1.2 var(--script); color: var(--wine); margin-right: 140px }
+.rsvp-line { display: block; margin: 1.4rem 0 .4rem }
+.rsvp-line input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid #8fac84;
+  background: transparent;
+  padding: .2rem .2rem;
+  font: 2rem var(--script);
+  color: #2c5133;
+}
+.rsvp-line input::placeholder { color: #8fac8488; font-size: 1.6rem }
+.rsvp-line input:focus { outline: none; border-bottom-color: var(--wine) }
+
+.rsvp-seals { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.rsvp-seals legend { font-style: italic; margin-bottom: 1rem; padding: 0 }
+.rsvp-seal {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  padding: .8rem .5rem;
+  background: transparent;
+  border: 1px dashed #a9c39d;
+  border-radius: 1rem;
+  font: italic 1.05rem 'Cormorant Garamond', serif;
+  color: #4d6646;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.rsvp-seal b { font: 400 1.6rem var(--script); color: inherit }
+.rsvp-seal i {
+  display: grid; place-items: center;
+  width: 54px; height: 54px;
+  font-style: normal; font-size: 1.3rem;
+  border-radius: 46% 54% 50% 48% / 52% 46% 54% 48%;
+  background: #e1ecd9;
+  color: #7c9672;
+  border: 3px double #fff6;
+  transition: transform .45s cubic-bezier(.3,1.6,.5,1), background .3s, color .3s;
+}
+.rsvp-seal[aria-pressed=true] { border-style: solid; background: #edf5e7 }
+.rsvp-seal[aria-pressed=true] i { transform: scale(1.12) rotate(-10deg); color: #f9d897; box-shadow: 0 4px 8px #46221a50, inset 0 -3px 6px #0003 }
+.rsvp-seal.accept[aria-pressed=true] { color: var(--pine); border-color: var(--pine) }
+.rsvp-seal.accept[aria-pressed=true] i { background: radial-gradient(circle at 35% 30%, #3b7a5f, #193f34) }
+.rsvp-seal.decline[aria-pressed=true] { color: var(--wine); border-color: var(--wine) }
+.rsvp-seal.decline[aria-pressed=true] i { background: radial-gradient(circle at 35% 30%, #a9bd9c, #6d8562) }
+
+.rsvp-sign { font-style: italic; margin-top: 1rem; text-align: right }
+.rsvp-error { margin-top: .8rem; text-align: center; font-size: 1rem; color: var(--wine) }
+
+.wedding-details .rsvp-send {
+  display: flex;
+  margin: 1.8rem auto 0;
+  border-radius: 2rem;
+  background: var(--pine);
+  color: #fff;
+  padding: .85rem 2rem;
+  font: .95rem var(--caps);
+  letter-spacing: .08em;
+}
+.wedding-details .rsvp-send:enabled:hover { background: var(--wine) }
+
+/* sent state: sealed envelope */
+.rsvp-sent { display: grid; justify-items: center; gap: 1rem; padding-top: 1rem }
+.rsvp-envelope {
+  position: relative;
+  width: min(80vw, 320px);
+  aspect-ratio: 1.6;
+  background: linear-gradient(160deg, #f2f8ed, #dbe9d1);
+  box-shadow: 0 20px 35px #2f4f2b35;
+  overflow: hidden;
+}
+.rsvp-envelope::before, .rsvp-envelope::after {
+  content: '';
+  position: absolute; bottom: 0;
+  width: 60%; height: 100%;
+  background: #e6f0df;
+}
+.rsvp-envelope::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%) }
+.rsvp-envelope::after { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%) }
+.rsvp-envelope .flap {
+  position: absolute; inset: 0 0 auto; height: 62%;
+  background: linear-gradient(#cfe2c3, #c0d6b2);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 1;
+  transform-origin: top;
+  animation: rsvp-flap .6s ease-in both;
+}
+.rsvp-envelope .wax {
+  position: absolute;
+  left: 50%; top: 62%;
+  translate: -50% -50%;
+  z-index: 2;
+  width: 66px; height: 66px;
+  display: grid; place-items: center;
+  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #6b9c6c, #2c5133);
+  border: 4px double #ce917880;
+  color: #f9d897;
+  font: .95rem var(--caps);
+  box-shadow: 0 5px 8px #46221a60;
+}
+.rsvp-sent h3 { font: 2.6rem var(--script); color: var(--wine) }
+.rsvp-sent p { max-width: 26rem; color: #4d6646 }
+@keyframes rsvp-flap { from { transform: scaleY(-1) } to { transform: scaleY(1) } }
+
+@media (max-width: 520px) {
+  .rsvp-salute { margin-right: 90px; font-size: 1.6rem }
+  .rsvp-stamp { width: 78px }
+  .rsvp-postmark { display: none }
+  .rsvp-seals { gap: .6rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-envelope .flap { animation: none }
+}
+
+/* ---------- Footer: night sky ---------- */
+.wedding-details .lamp-footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 5rem 5% 2rem;
+  color: #33452e;
+  background: linear-gradient(#ffffff, #eaf3e4 45%, #d3e4c7);
+  border-top: 4px double var(--foil);
+}
+.lamp-stars { position: absolute; inset: 0; z-index: -1 }
+.lamp-stars i {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: #c2a467; box-shadow: 0 0 6px #e6cf9a;
+  animation: lamp-twinkle 4s ease-in-out infinite;
+}
+.lamp-blessing { font-style: italic; color: #45603f }
+.wedding-details .lamp-footer h2 { color: #2c5133; margin: .6rem 0 .4rem }
+.lamp-footer h2 em { font-style: normal; color: #a97a22 }
+.lamp-footer small { color: #4d6646 }
+.lamp-hotel {
+  display: block;
+  width: min(90%, 520px);
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  margin: 2rem auto 0;
+  border: 1px solid #d4af6e;
+  outline: 1px solid #d4af6e66;
+  outline-offset: 6px;
+  border-radius: 50% 50% 4px 4px / 13% 13% 4px 4px;
+}
+.wedding-details .lamp-footer button {
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  margin: 1.5rem auto 1rem;
+  border: 1px solid var(--foil); border-radius: 50%;
+  background: #ffffffb0; color: var(--wine);
+}
+.lamp-credit { font-size: .85rem; color: #4d6646 }
+.lamp-credit a { color: #2c5133; text-decoration: underline; text-underline-offset: 4px }
+
+@keyframes lamp-twinkle { 50% { opacity: .2 } }
+@media (prefers-reduced-motion: reduce) {
+    .lamp-stars i { animation: none }
+}
+
